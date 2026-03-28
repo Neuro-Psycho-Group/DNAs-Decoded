@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alleles &amp; Inheritance &#8212; DNA Decoded</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .punnett { border-collapse: collapse; margin: 1.5rem auto; text-align: center; }
+    .punnett th, .punnett td { width: 80px; height: 60px; border: 1px solid var(--border-light); font-family: var(--font-mono); font-size: 1.1rem; }
+    .punnett th { background: var(--bg-card); color: var(--cyan); font-weight: 700; }
+    .punnett .homozygous-dom { background: rgba(34,211,238,0.12); color: var(--cyan); }
+    .punnett .heterozygous { background: rgba(167,139,250,0.12); color: var(--violet); }
+    .punnett .homozygous-rec { background: rgba(244,114,182,0.12); color: var(--pink); }
+    .ratio-bar { display: flex; border-radius: 8px; overflow: hidden; height: 32px; margin: 1rem 0; }
+    .ratio-bar div { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"></div>
+  <nav class="site-nav"><div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="helix-icon">&#x1F9EC;</span> DNA Decoded</a>
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="dna-basics.html">DNA</a></li>
+      <li><a href="central-dogma.html">RNA</a></li>
+      <li><a href="alleles-inheritance.html">Alleles</a></li>
+      <li><a href="gametes-meiosis.html">Gametes</a></li>
+      <li><a href="sex-linked.html">Sex-linked</a></li>
+      <li><a href="epigenetics.html">Epigenetics</a></li>
+      <li><a href="imprinting.html">Imprinting</a></li>
+    </ul>
+  </div></nav>
+
+  <div class="page-container">
+    <header class="page-header reveal">
+      <span class="page-number">Chapter 04</span>
+      <h1 class="page-title">Alleles &amp; Inheritance</h1>
+      <p class="page-subtitle">You have two copies of almost every gene &#8212; one from each parent. How these copies interact determines your traits.</p>
+    </header>
+
+    <section class="reveal">
+      <h2>What Are Alleles?</h2>
+      <p>Remember that you have 23 <em>pairs</em> of chromosomes &#8212; one set from your mother, one from your father. This means you carry <strong>two copies of almost every gene</strong> (one on each chromosome in a pair). These copies might be identical, or they might be slightly different versions. Each version of a gene is called an <strong>allele</strong>.</p>
+
+      <div class="key-term-box">
+        <p><strong>Allele:</strong> A variant form of a gene. Different alleles arise from mutations &#8212; changes in the DNA sequence &#8212; that have accumulated over generations. For example, one allele of a pigment gene might code for brown eyes, while another allele of the same gene might code for blue.</p>
+      </div>
+
+      <div class="analogy-box">
+        <p>Imagine a gene is a "slot" for a recipe in a cookbook. Every human cookbook has the same slots in the same order. But the actual recipe written in each slot might vary slightly between people &#8212; one person's slot #47 says "make brown pigment," another's says "make less pigment." These different recipe versions are alleles.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Genotype and Phenotype</h2>
+      <p>Your <strong>genotype</strong> is the combination of alleles you carry. Your <strong>phenotype</strong> is the observable trait that results. These aren't always a straightforward 1:1 mapping, because alleles interact with each other and with the environment.</p>
+      <p>For a gene with two alleles (let's call them <span class="hl-cyan">B</span> and <span class="hl-pink">b</span>), there are three possible genotypes:</p>
+      <table class="info-table">
+        <tr><th>Genotype</th><th>Name</th><th>Meaning</th></tr>
+        <tr><td><span class="hl-cyan">BB</span></td><td>Homozygous dominant</td><td>Two copies of the dominant allele</td></tr>
+        <tr><td><span class="hl-violet">Bb</span></td><td>Heterozygous</td><td>One dominant, one recessive</td></tr>
+        <tr><td><span class="hl-pink">bb</span></td><td>Homozygous recessive</td><td>Two copies of the recessive allele</td></tr>
+      </table>
+    </section>
+
+    <section class="reveal">
+      <h2>Dominance</h2>
+      <p>When one allele's effect "masks" or overrides the other in a heterozygote, we call it <strong>dominant</strong>. The masked allele is <strong>recessive</strong>. With complete dominance, <span class="hl-cyan">BB</span> and <span class="hl-violet">Bb</span> produce the same phenotype &#8212; you only see the recessive phenotype when both copies are recessive (<span class="hl-pink">bb</span>).</p>
+
+      <div class="warning-box">
+        <p><strong>"Dominant" doesn't mean "better" or "more common."</strong> It just means the allele's protein product is sufficient on its own to produce the phenotype. Many harmful genetic conditions are caused by dominant alleles (e.g. Huntington's disease). Dominance is a molecular property, not a judgement.</p>
+      </div>
+
+      <p>Beyond simple dominance, there's also <strong>incomplete dominance</strong> (the heterozygote is intermediate &#8212; red &#215; white = pink) and <strong>codominance</strong> (both alleles are fully expressed &#8212; like AB blood type, where both A and B proteins appear on red blood cells).</p>
+    </section>
+
+    <section class="reveal">
+      <h2>Mendel's Laws in Action</h2>
+      <h3>The Punnett Square</h3>
+      <p>When two heterozygous parents (<span class="hl-violet">Bb</span> &#215; <span class="hl-violet">Bb</span>) have offspring, we can predict the probability of each genotype using a Punnett square:</p>
+
+      <div class="diagram-container">
+        <table class="punnett">
+          <tr><th></th><th>B</th><th>b</th></tr>
+          <tr><th>B</th><td class="homozygous-dom">BB</td><td class="heterozygous">Bb</td></tr>
+          <tr><th>b</th><td class="heterozygous">Bb</td><td class="homozygous-rec">bb</td></tr>
+        </table>
+        <p class="diagram-caption">Punnett square for a monohybrid cross (Bb &#215; Bb)</p>
+      </div>
+
+      <p>The result: 1 <span class="hl-cyan">BB</span> : 2 <span class="hl-violet">Bb</span> : 1 <span class="hl-pink">bb</span> (genotypic ratio). Since BB and Bb look the same phenotypically, the observable ratio is 3 dominant : 1 recessive. This is Mendel's famous <strong>3:1 ratio</strong>.</p>
+
+      <div class="ratio-bar">
+        <div style="flex:1; background: rgba(34,211,238,0.3); color: var(--cyan);">BB (25%)</div>
+        <div style="flex:2; background: rgba(167,139,250,0.3); color: var(--violet);">Bb (50%)</div>
+        <div style="flex:1; background: rgba(244,114,182,0.3); color: var(--pink);">bb (25%)</div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Mendel's Two Key Laws</h2>
+      <div class="concept-box">
+        <p><strong>Law of Segregation:</strong> During the formation of gametes (sex cells), the two alleles for each gene separate, so each gamete carries only one allele. This is a direct consequence of meiosis (Chapter 5).</p>
+      </div>
+      <div class="concept-box" style="margin-top: 1rem;">
+        <p><strong>Law of Independent Assortment:</strong> Genes on different chromosomes are inherited independently of each other. The allele you get for eye colour doesn't affect which allele you get for blood type (assuming they're on different chromosomes). Genes on the <em>same</em> chromosome can be "linked" and tend to be inherited together &#8212; unless recombination separates them (Chapter 5).</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Beyond Mendel: It Gets Complicated</h2>
+      <p>Most human traits aren't controlled by a single gene with two alleles and simple dominance. Real genetics involves <strong>polygenic traits</strong> (many genes influencing one trait, like height or skin colour), <strong>pleiotropy</strong> (one gene affecting multiple traits), <strong>epistasis</strong> (genes modifying other genes' effects), and <strong>environmental influence</strong>. Mendel's laws are the foundation, but the building on top is much more complex.</p>
+
+      <div class="evidence-box">
+        <p>How do scientists figure out inheritance patterns? Through <strong>pedigree analysis</strong> (tracking traits across family trees), <strong>genome-wide association studies</strong> (scanning thousands of people's DNA for variants linked to traits), and <strong>twin studies</strong> (comparing identical vs fraternal twins to tease apart genetic and environmental effects).</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="summary-box">
+        <h3>Chapter 4 Summary</h3>
+        <ul>
+          <li>Alleles are different versions of the same gene</li>
+          <li>You carry two alleles per gene (one per chromosome in a pair)</li>
+          <li>Genotype = allele combo; Phenotype = observable result</li>
+          <li>Dominant alleles mask recessive ones in heterozygotes</li>
+          <li>Punnett squares predict offspring genotype probabilities</li>
+          <li>Mendel's laws: segregation (alleles separate in gametes) and independent assortment (genes on different chromosomes sort independently)</li>
+          <li>Real traits are usually polygenic and environmentally influenced</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="page-nav reveal">
+      <a href="central-dogma.html"><span class="nav-label">&#8592; Previous</span><span class="nav-title">DNA &#8594; RNA &#8594; Protein</span></a>
+      <a href="gametes-meiosis.html" class="next"><span class="nav-label">Next &#8594;</span><span class="nav-title">Gametes &amp; Meiosis</span></a>
+    </nav>
+  </div>
+
+  <footer class="site-footer"><p>DNA Decoded &#8212; Chapter 4 of 8</p></footer>
+  <script src="shared.js"></script>
+</body>
+</html>

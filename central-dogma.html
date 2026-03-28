@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Central Dogma &#8212; DNA Decoded</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .dogma-flow { display: flex; align-items: center; justify-content: center; gap: 0; margin: 2rem 0; flex-wrap: wrap; }
+    .dogma-box { padding: 1.2rem 1.8rem; border-radius: 12px; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; min-width: 140px; }
+    .dogma-arrow { font-size: 1.8rem; padding: 0 0.8rem; color: var(--text-dim); }
+    .dogma-arrow-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-dim); display: block; }
+    .dogma-dna { background: rgba(34,211,238,0.12); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3); }
+    .dogma-rna { background: rgba(167,139,250,0.12); color: var(--violet); border: 1px solid rgba(167,139,250,0.3); }
+    .dogma-protein { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+    .process-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin: 1.5rem 0; }
+    .process-section h3 { margin-top: 0; }
+    .codon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.4rem; margin: 1rem 0; }
+    .codon-item { font-family: var(--font-mono); font-size: 0.8rem; padding: 0.4rem 0.6rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; text-align: center; }
+    .codon-item .codon-seq { color: var(--violet); font-weight: 600; }
+    .codon-item .codon-aa { color: var(--green); font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"></div>
+  <nav class="site-nav"><div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="helix-icon">&#x1F9EC;</span> DNA Decoded</a>
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="dna-basics.html">DNA</a></li>
+      <li><a href="central-dogma.html">RNA</a></li>
+      <li><a href="alleles-inheritance.html">Alleles</a></li>
+      <li><a href="gametes-meiosis.html">Gametes</a></li>
+      <li><a href="sex-linked.html">Sex-linked</a></li>
+      <li><a href="epigenetics.html">Epigenetics</a></li>
+      <li><a href="imprinting.html">Imprinting</a></li>
+    </ul>
+  </div></nav>
+
+  <div class="page-container">
+    <header class="page-header reveal">
+      <span class="page-number">Chapter 03</span>
+      <h1 class="page-title">DNA &#8594; RNA &#8594; Protein</h1>
+      <p class="page-subtitle">The central dogma of molecular biology: how the information in your genes becomes the molecules that build and run your body.</p>
+    </header>
+
+    <section class="reveal">
+      <h2>The Big Picture</h2>
+      <p>DNA is like a master blueprint locked in a vault (the nucleus). The cell never sends the original out &#8212; instead it makes a temporary, disposable copy called <strong>messenger RNA (mRNA)</strong>. That copy travels out to the cell's protein-building machinery, where it's read and translated into a <strong>protein</strong>.</p>
+      <div class="dogma-flow">
+        <div class="dogma-box dogma-dna">DNA</div>
+        <div class="dogma-arrow">&#8594;<div class="dogma-arrow-label">Transcription</div></div>
+        <div class="dogma-box dogma-rna">RNA</div>
+        <div class="dogma-arrow">&#8594;<div class="dogma-arrow-label">Translation</div></div>
+        <div class="dogma-box dogma-protein">Protein</div>
+      </div>
+      <p>This one-directional flow of information &#8212; DNA to RNA to Protein &#8212; is called the <strong>central dogma</strong>. It's the most important concept in molecular biology.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>Step 1: Transcription</h2>
+      <div class="process-section">
+        <h3>What Happens</h3>
+        <p>An enzyme called <strong>RNA polymerase</strong> binds to a specific region of DNA (the <strong>promoter</strong>) and "reads" one strand of the DNA. As it moves along, it builds a complementary strand of <strong>RNA</strong> &#8212; one nucleotide at a time.</p>
+
+        <div class="key-term-box">
+          <p><strong>RNA vs DNA:</strong> RNA is very similar to DNA but with three key differences: (1) it's usually single-stranded, (2) it uses the sugar <em>ribose</em> instead of deoxyribose, and (3) it uses the base <span class="hl-violet">Uracil (U)</span> instead of <span class="base-t">Thymine (T)</span>. So where DNA has A&#8211;T pairs, RNA has A&#8211;U.</p>
+        </div>
+
+        <p>Here's what the process looks like at the molecular level:</p>
+        <div class="dna-sequence">
+          <div>DNA template: 3'&#8211; <span class="base-t">T</span> <span class="base-a">A</span> <span class="base-c">C</span> <span class="base-g">G</span> <span class="base-a">A</span> <span class="base-t">T</span> <span class="base-g">G</span> <span class="base-c">C</span> <span class="base-a">A</span> &#8211;5'</div>
+          <div style="margin-top:0.5rem">mRNA copy: &nbsp; 5'&#8211; <span class="base-a">A</span> <span class="base-u">U</span> <span class="base-g">G</span> <span class="base-c">C</span> <span class="base-u">U</span> <span class="base-a">A</span> <span class="base-c">C</span> <span class="base-g">G</span> <span class="base-u">U</span> &#8211;3'</div>
+        </div>
+        <p>Notice: RNA polymerase reads the template strand 3' to 5' and builds the mRNA 5' to 3'. Each base in the mRNA is complementary to the template DNA (but remember: U replaces T).</p>
+      </div>
+
+      <div class="analogy-box">
+        <p>Imagine you have a precious, irreplaceable recipe book (DNA) locked in a safe (nucleus). You're not allowed to take it to the kitchen. So you photocopy the recipe you need (mRNA) and carry that copy to the kitchen (ribosome) to make the dish (protein). When you're done cooking, you throw away the photocopy.</p>
+      </div>
+
+      <div class="warning-box">
+        <p><strong>Not all DNA is transcribed at once.</strong> A cell only transcribes the genes it needs at any given time. A neuron and a liver cell have the same DNA, but they transcribe different genes. What controls which genes get transcribed? Partly transcription factors (proteins that bind to promoters), and partly epigenetic modifications (Chapter 7). This is where it all connects.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Between Transcription and Translation: RNA Processing</h2>
+      <p>In eukaryotic cells (cells with a nucleus, i.e. all your cells), the freshly made mRNA undergoes processing before it leaves the nucleus:</p>
+      <p><strong>5' cap</strong> &#8212; a modified nucleotide is added to the front, which helps the ribosome find and bind the mRNA.</p>
+      <p><strong>Poly-A tail</strong> &#8212; a string of adenine nucleotides is added to the end, protecting the mRNA from degradation.</p>
+      <p><strong>Splicing</strong> &#8212; sections of the RNA called <span class="hl-pink">introns</span> are cut out, and the remaining <span class="hl-cyan">exons</span> are stitched together. Only exons contain coding information. Remarkably, exons can be combined in different ways (<em>alternative splicing</em>), meaning one gene can produce multiple different proteins.</p>
+
+      <div class="evidence-box">
+        <p>Alternative splicing was discovered in 1977 by Phillip Sharp and Richard Roberts (Nobel Prize 1993). They found that the mRNA for a viral protein was much shorter than the DNA gene that encoded it &#8212; sections had been removed. This explained how humans can have ~20,000 genes but make over 100,000 different proteins.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Step 2: Translation</h2>
+      <div class="process-section">
+        <h3>Reading the Code</h3>
+        <p>The processed mRNA exits the nucleus and binds to a <strong>ribosome</strong> &#8212; the cell's protein-assembly machine. The ribosome reads the mRNA three bases at a time. Each group of three bases is called a <strong>codon</strong>, and each codon specifies one <strong>amino acid</strong> (the building blocks of proteins).</p>
+
+        <p>There are 64 possible codons (4 bases &#215; 4 &#215; 4 = 64) but only 20 amino acids, so some amino acids are encoded by multiple codons. Three codons don't code for any amino acid &#8212; they're <strong>stop codons</strong> that signal the end of the protein.</p>
+
+        <div class="codon-grid">
+          <div class="codon-item"><span class="codon-seq">AUG</span><br><span class="codon-aa">Met (START)</span></div>
+          <div class="codon-item"><span class="codon-seq">UUU</span><br><span class="codon-aa">Phe</span></div>
+          <div class="codon-item"><span class="codon-seq">GCU</span><br><span class="codon-aa">Ala</span></div>
+          <div class="codon-item"><span class="codon-seq">GAA</span><br><span class="codon-aa">Glu</span></div>
+          <div class="codon-item"><span class="codon-seq">UAA</span><br><span class="codon-aa">STOP</span></div>
+          <div class="codon-item"><span class="codon-seq">UAG</span><br><span class="codon-aa">STOP</span></div>
+          <div class="codon-item"><span class="codon-seq">UGA</span><br><span class="codon-aa">STOP</span></div>
+          <div class="codon-item"><span class="codon-seq">AAA</span><br><span class="codon-aa">Lys</span></div>
+        </div>
+        <p class="diagram-caption">A selection of codons. AUG is always the start codon (and codes for methionine).</p>
+
+        <h3>The Role of tRNA</h3>
+        <p>Small molecules called <strong>transfer RNA (tRNA)</strong> act as translators. Each tRNA carries a specific amino acid and has an <strong>anticodon</strong> &#8212; a three-base sequence complementary to a codon on the mRNA. When a tRNA's anticodon matches the mRNA codon in the ribosome, it delivers its amino acid, which gets linked to the growing protein chain.</p>
+      </div>
+
+      <div class="analogy-box">
+        <p>Translation is like a factory assembly line. The mRNA is the instruction tape feeding through a machine (ribosome). Each three-letter code on the tape calls for a specific part (amino acid), delivered by a runner (tRNA). The ribosome clicks each part onto the previous one, building a chain. When a "STOP" instruction appears on the tape, the finished chain falls off and folds into a working protein.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>From Chain to Function</h2>
+      <p>The amino acid chain (polypeptide) folds into a specific 3D shape determined by its sequence. This shape is everything &#8212; it determines what the protein does. Enzymes, antibodies, receptors, structural proteins, signalling molecules &#8212; they're all proteins, and they all work because of their precise 3D fold.</p>
+      <p>A single base change in the DNA can alter one amino acid, which can change the protein's shape, which can change its function. This is how many genetic diseases arise &#8212; sickle cell disease, for instance, is caused by a single base substitution that changes one amino acid in haemoglobin.</p>
+    </section>
+
+    <section class="reveal">
+      <div class="concept-box">
+        <strong>Why this matters for later chapters:</strong> Everything from here builds on this flow. Alleles (Ch. 4) are different DNA sequences for the same gene, producing different protein variants. Gametes (Ch. 5) are the cells that carry your DNA to the next generation. Epigenetics (Ch. 7) controls <em>which genes get transcribed</em>. Imprinting (Ch. 8) is when the epigenetic controls differ depending on which parent the DNA came from. It's all about controlling this pipeline.
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="summary-box">
+        <h3>Chapter 3 Summary</h3>
+        <ul>
+          <li>Central dogma: DNA &#8594; RNA (transcription) &#8594; Protein (translation)</li>
+          <li>Transcription: RNA polymerase copies one DNA strand into mRNA</li>
+          <li>RNA uses uracil (U) instead of thymine (T)</li>
+          <li>mRNA is processed: 5' cap, poly-A tail, intron splicing</li>
+          <li>Alternative splicing lets one gene make multiple proteins</li>
+          <li>Translation: ribosomes read mRNA in 3-base codons, tRNA delivers amino acids</li>
+          <li>64 codons, 20 amino acids, 3 stop codons, 1 start codon (AUG)</li>
+          <li>The amino acid chain folds into a functional 3D protein</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="page-nav reveal">
+      <a href="dna-basics.html"><span class="nav-label">&#8592; Previous</span><span class="nav-title">DNA Structure</span></a>
+      <a href="alleles-inheritance.html" class="next"><span class="nav-label">Next &#8594;</span><span class="nav-title">Alleles &amp; Inheritance</span></a>
+    </nav>
+  </div>
+
+  <footer class="site-footer"><p>DNA Decoded &#8212; Chapter 3 of 8</p></footer>
+  <script src="shared.js"></script>
+</body>
+</html>

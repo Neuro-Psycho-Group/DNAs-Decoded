@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genomic Imprinting &#8212; DNA Decoded</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .decode-block { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+    .decode-block .original { font-family: var(--font-body); font-style: italic; color: var(--text-dim); font-size: 0.9rem; padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px; margin-bottom: 1rem; border-left: 3px solid var(--violet); }
+    .decode-block .translation { color: var(--text); font-size: 0.95rem; line-height: 1.7; }
+    .imprint-lifecycle { position: relative; margin: 2rem 0; }
+    .lifecycle-step { display: flex; gap: 1.2rem; margin: 1.2rem 0; align-items: flex-start; }
+    .lifecycle-step .lc-num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--bg-deep); background: var(--cyan); padding: 0.25rem 0.55rem; border-radius: 20px; font-weight: 700; min-width: fit-content; margin-top: 0.2rem; }
+    .lifecycle-step .lc-content h4 { font-family: var(--font-display); font-weight: 700; margin: 0 0 0.3rem; font-size: 1rem; }
+    .lifecycle-step .lc-content p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+    .allele-diagram { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 1.5rem 0; flex-wrap: wrap; }
+    .allele-box { border-radius: 10px; padding: 0.8rem 1.2rem; text-align: center; min-width: 120px; font-family: var(--font-mono); font-size: 0.85rem; }
+    .allele-paternal { background: rgba(34,211,238,0.1); border: 2px solid var(--cyan); }
+    .allele-maternal { background: rgba(244,114,182,0.1); border: 2px solid var(--pink); }
+    .allele-label { font-family: var(--font-display); font-weight: 700; font-size: 0.75rem; margin-bottom: 0.3rem; display: block; }
+    .allele-paternal .allele-label { color: var(--cyan); }
+    .allele-maternal .allele-label { color: var(--pink); }
+    .allele-status { font-weight: 700; font-size: 1.1rem; }
+    .status-on { color: var(--green); }
+    .status-off { color: var(--pink); }
+    .disease-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin: 0.8rem 0; }
+    .disease-card h4 { font-family: var(--font-display); font-weight: 700; margin: 0 0 0.4rem; font-size: 1rem; }
+    .disease-card p { font-size: 0.88rem; color: var(--text-muted); margin: 0.2rem 0; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"></div>
+  <nav class="site-nav"><div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="helix-icon">&#x1F9EC;</span> DNA Decoded</a>
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="dna-basics.html">DNA</a></li>
+      <li><a href="central-dogma.html">RNA</a></li>
+      <li><a href="alleles-inheritance.html">Alleles</a></li>
+      <li><a href="gametes-meiosis.html">Gametes</a></li>
+      <li><a href="sex-linked.html">Sex-linked</a></li>
+      <li><a href="epigenetics.html">Epigenetics</a></li>
+      <li><a href="imprinting.html">Imprinting</a></li>
+    </ul>
+  </div></nav>
+
+  <div class="page-container">
+    <header class="page-header reveal">
+      <span class="page-number">Chapter 08</span>
+      <h1 class="page-title">Genomic Imprinting</h1>
+      <p class="page-subtitle">The final piece: why it matters <em>which parent</em> a gene came from, and how your cells remember the answer for a lifetime.</p>
+    </header>
+
+    <section class="reveal">
+      <h2>The Big Idea</h2>
+      <p>For most genes, both the maternal and paternal copies are active &#8212; it doesn't matter which parent they came from. But for a small subset (~100&#8211;200 genes in humans), <strong>only one copy is expressed, and which copy depends entirely on which parent it was inherited from</strong>.</p>
+      <p>A <strong>maternally imprinted</strong> gene is silenced on the copy from the mother and active on the copy from the father. A <strong>paternally imprinted</strong> gene is the reverse. The silencing is achieved through epigenetic marks (primarily DNA methylation) placed during gametogenesis.</p>
+
+      <div class="diagram-container">
+        <p style="font-size:0.85rem; color:var(--text-dim); margin-bottom:0.8rem;"><strong>Example: a maternally imprinted gene</strong></p>
+        <div class="allele-diagram">
+          <div class="allele-box allele-paternal">
+            <span class="allele-label">Paternal copy</span>
+            <div class="allele-status status-on">ACTIVE</div>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.3rem;">Unmethylated</div>
+          </div>
+          <div style="font-size:1.5rem; color:var(--text-dim);">|</div>
+          <div class="allele-box allele-maternal">
+            <span class="allele-label">Maternal copy</span>
+            <div class="allele-status status-off">SILENCED</div>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.3rem;">Methylated</div>
+          </div>
+        </div>
+        <p class="diagram-caption">For this gene, only the paternal allele is expressed. The maternal allele is silenced by methylation.</p>
+      </div>
+
+      <div class="analogy-box">
+        <p>Imagine you inherit two copies of a recipe book &#8212; one from your mum, one from your dad. For most recipes, you can use either book. But for certain specific recipes, a rule says: "only use your dad&#8217;s version" (the mum&#8217;s page for that recipe has been sealed shut with tape). Or for other recipes: "only use your mum&#8217;s version" (the dad&#8217;s page is sealed). The tape is the methylation. The rule about whose page gets taped is the imprint.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>How Imprints Are Set and Maintained</h2>
+      <p>This is the lifecycle of a genomic imprint, and it maps directly onto concepts from our previous chapters:</p>
+
+      <div class="imprint-lifecycle">
+        <div class="lifecycle-step">
+          <div class="lc-num">1</div>
+          <div class="lc-content">
+            <h4>Erasure (in primordial germ cells)</h4>
+            <p>When an embryo&#8217;s future sex cells are first developing, <strong>all existing imprints are erased</strong>. The DNA is demethylated. This is a clean slate &#8212; the cell "forgets" which alleles came from which parent in the previous generation.</p>
+          </div>
+        </div>
+        <div class="lifecycle-step">
+          <div class="lc-num">2</div>
+          <div class="lc-content">
+            <h4>Establishment (during gametogenesis)</h4>
+            <p>As the germ cells mature into sperm or eggs, <strong>new imprints are established</strong> according to the sex of the individual. In the testes, "paternal imprints" are applied (certain genes get methylated in sperm). In the ovaries, "maternal imprints" are applied (different genes get methylated in eggs). <em>This is what the paragraph means by: "the establishment of parental imprints occurs during gametogenesis as homologous DNA passes through sperm or egg."</em></p>
+          </div>
+        </div>
+        <div class="lifecycle-step">
+          <div class="lc-num">3</div>
+          <div class="lc-content">
+            <h4>Maintenance (embryogenesis through adulthood)</h4>
+            <p>After fertilisation, most of the embryo&#8217;s epigenome is reprogrammed (reset), but <strong>imprinted marks are specifically protected</strong>. The enzyme DNMT1 faithfully copies the methylation pattern at imprinted loci during every cell division. This is how the imprint persists for your entire life. <em>This is what the paragraph means by: "genomic imprints template their own replication" and "are heritable."</em></p>
+          </div>
+        </div>
+        <div class="lifecycle-step">
+          <div class="lc-num">4</div>
+          <div class="lc-content">
+            <h4>The two states coexist</h4>
+            <p>In every cell of your body, imprinted genes exist in <strong>two distinct epigenetic states</strong> simultaneously: the paternal allele has one set of marks, the maternal allele has a different set. These states affect transcription (gene activity), DNA methylation levels, and even the timing of DNA replication. <em>This is what the paragraph means by: "alleles of imprinted genes are maintained in two conformational/epigenetic states: paternal or maternal."</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Now Let&#8217;s Decode That Paragraph</h2>
+      <p>With all the knowledge from Chapters 1&#8211;7, let&#8217;s break down every phrase:</p>
+
+      <div class="decode-block">
+        <div class="original">"Sex-specific effects can be due to parental imprinting, a process that results in allele-specific differences in transcription, DNA methylation, and DNA replication timing."</div>
+        <div class="translation">
+          <p>Some biological differences between the sexes (or between individuals) aren&#8217;t caused by sex chromosomes or hormones &#8212; they&#8217;re caused by <strong>imprinting</strong>. Imprinting makes the two alleles of a gene behave differently: one allele (say, the paternal copy) is actively transcribed into mRNA, while the other (the maternal copy) is silenced by methylation. The two alleles even replicate their DNA at different times during the cell cycle. The key insight: these differences are between the two alleles of the <em>same</em> gene in the <em>same</em> cell, based purely on which parent they came from.</p>
+        </div>
+      </div>
+
+      <div class="decode-block">
+        <div class="original">"Imprinting is an important process in human development, and its deregulation can cause certain defined disease states of other imprinted human disease loci."</div>
+        <div class="translation">
+          <p>Imprinting is essential for normal development. If the imprinting marks go wrong ("deregulation") &#8212; if a gene that should be silenced becomes active, or vice versa &#8212; it causes specific diseases. These diseases are well-characterised and mapped to known imprinted regions ("loci") of the genome.</p>
+        </div>
+      </div>
+
+      <div class="decode-block">
+        <div class="original">"The establishment of parental imprints occurs during gametogenesis as homologous DNA passes through sperm or egg."</div>
+        <div class="translation">
+          <p>The epigenetic marks (methylation) that define the imprint are placed on the DNA <strong>during the process of making sperm or eggs</strong> (gametogenesis &#8212; Chapter 5). When homologous chromosomes go through spermatogenesis, they get "paternal" methylation marks. When they go through oogenesis, they get "maternal" marks. The <em>same stretch of DNA</em> gets marked differently depending on whether it passes through a male or female germ line.</p>
+        </div>
+      </div>
+
+      <div class="decode-block">
+        <div class="original">"Subsequently during embryogenesis and into adulthood, alleles of imprinted genes are maintained in two &#8216;conformational&#8217;/epigenetic states: paternal or maternal."</div>
+        <div class="translation">
+          <p>After fertilisation, throughout the entire life of the organism, the two alleles of an imprinted gene remain in their distinct states. The paternal allele keeps its "paternal" epigenetic configuration, and the maternal allele keeps its "maternal" configuration. They never merge or equalise. "Conformational" here refers to the different physical/chemical states of the chromatin &#8212; one allele is in open, accessible chromatin (expressed), the other is in closed, compacted chromatin (silenced).</p>
+        </div>
+      </div>
+
+      <div class="decode-block">
+        <div class="original">"Thus, genomic imprints template their own replication, are heritable, can be identified by molecular analysis, and serve as markers of the parental origin of genomic regions."</div>
+        <div class="translation">
+          <p>Four key properties: (1) <strong>Template their own replication:</strong> When DNA replicates, DNMT1 reads the methylation on the old strand and copies it onto the new strand &#8212; the mark reproduces itself. (2) <strong>Heritable:</strong> Daughter cells inherit the same imprinting pattern. (3) <strong>Identifiable:</strong> Scientists can detect imprints using techniques like bisulfite sequencing (which distinguishes methylated from unmethylated cytosines) or chromatin immunoprecipitation. (4) <strong>Markers of origin:</strong> Because the marks differ between paternal and maternal alleles, scientists can use them to determine which copy of a chromosome came from which parent.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>When Imprinting Goes Wrong</h2>
+      <p>Because imprinted genes effectively have only one working copy (the other is silenced), they are vulnerable. If the one active copy is lost, mutated, or inappropriately silenced, there&#8217;s no backup. This causes specific clinical syndromes:</p>
+
+      <div class="disease-card">
+        <h4 style="color: var(--cyan);">Prader-Willi Syndrome</h4>
+        <p><strong>Cause:</strong> Loss of the <em>paternal</em> copy of a cluster of genes on chromosome 15q11&#8211;13. The maternal copies are imprinted (silenced), so with the paternal copies gone, there&#8217;s no expression at all.</p>
+        <p><strong>Features:</strong> Intellectual disability, insatiable appetite leading to obesity, short stature, behavioural problems.</p>
+      </div>
+
+      <div class="disease-card">
+        <h4 style="color: var(--pink);">Angelman Syndrome</h4>
+        <p><strong>Cause:</strong> Loss of the <em>maternal</em> copy of the <em>UBE3A</em> gene, in the same chromosomal region (15q11&#8211;13). The paternal copy of UBE3A is imprinted (silenced in the brain). Different gene, same region, opposite parent &#8212; completely different disease.</p>
+        <p><strong>Features:</strong> Severe intellectual disability, seizures, jerky movements, frequent laughter.</p>
+      </div>
+
+      <div class="disease-card">
+        <h4 style="color: var(--violet);">Beckwith-Wiedemann Syndrome</h4>
+        <p><strong>Cause:</strong> Abnormal imprinting at chromosome 11p15, typically involving overexpression of the paternally expressed growth factor <em>IGF2</em> or loss of the maternally expressed growth suppressor <em>CDKN1C</em>.</p>
+        <p><strong>Features:</strong> Overgrowth, large tongue, increased cancer risk.</p>
+      </div>
+
+      <div class="evidence-box">
+        <p>A landmark experiment demonstrating imprinting used <strong>nuclear transfer in mice</strong> (Surani, 1984). Researchers created embryos with two paternal genomes (androgenetic) or two maternal genomes (gynogenetic). Neither survived. Androgenetic embryos developed excessive placental tissue but stunted embryos. Gynogenetic embryos had small placentas but better-developed embryos. This proved that maternal and paternal genomes are <em>not equivalent</em> &#8212; you need one of each, with the correct imprinting, for normal development.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Why Does Imprinting Exist?</h2>
+      <p>The leading theory is the <strong>parental conflict hypothesis</strong> (also called kinship theory). In mammals, the father&#8217;s evolutionary "interest" is to maximise the growth of his offspring (since the mother might have future offspring with a different father). The mother&#8217;s "interest" is to distribute resources more evenly among all her offspring.</p>
+      <p>This predicts that paternally expressed genes should promote growth, and maternally expressed genes should restrain it. And this is exactly what we see: <em>IGF2</em> (paternally expressed) promotes growth; <em>H19</em> and <em>CDKN1C</em> (maternally expressed) restrain it.</p>
+
+      <div class="analogy-box">
+        <p>Imagine two business partners (mum&#8217;s genes and dad&#8217;s genes) running a company (the embryo). Dad&#8217;s genes want to invest aggressively and grow fast. Mum&#8217;s genes want to be more conservative and save resources. Neither can be allowed to dominate completely, so the system evolved a compromise: certain genes are only "heard" from one partner or the other, creating a balance. When this balance is disrupted, you get disorders of growth (too much or too little).</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Imprinting and the Brain</h2>
+      <p>As a neuroscience student, this bit is especially relevant: imprinting plays a disproportionately large role in brain development and function. Many imprinted genes are specifically expressed in the brain, and imprinting disorders frequently involve neurological and behavioural symptoms.</p>
+      <p>The Prader-Willi / Angelman region is a prime example: different imprinting defects in the same chromosomal region produce completely different neurological syndromes depending on which parent&#8217;s contribution is lost. Research suggests that paternally expressed brain genes may influence hypothalamic functions (feeding, metabolism), while maternally expressed brain genes may influence cortical development.</p>
+    </section>
+
+    <section class="reveal">
+      <div class="summary-box">
+        <h3>Chapter 8 Summary</h3>
+        <ul>
+          <li>Genomic imprinting: ~100&#8211;200 genes are expressed from only one parental allele</li>
+          <li>Silencing is achieved by DNA methylation placed during gametogenesis</li>
+          <li>Imprints are erased in primordial germ cells, re-established in sperm/egg, and maintained for life</li>
+          <li>DNMT1 copies methylation patterns during DNA replication ("imprints template their own replication")</li>
+          <li>Imprinting defects cause specific diseases: Prader-Willi, Angelman, Beckwith-Wiedemann</li>
+          <li>Parental conflict hypothesis: paternal genes push growth, maternal genes restrain it</li>
+          <li>Imprinted genes are heavily involved in brain development &#8212; relevant to neuroscience</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="concept-box" style="background: linear-gradient(135deg, rgba(34,211,238,0.08), rgba(244,114,182,0.08), rgba(167,139,250,0.08));">
+        <h3 style="font-family: var(--font-display); color: var(--text); margin-top:0;">You Made It &#127881;</h3>
+        <p>You&#8217;ve gone from DNA structure through to genomic imprinting. That paragraph that seemed impenetrable? You now understand every phrase. The concepts build on each other: DNA encodes genes (Ch. 2), genes are transcribed and translated (Ch. 3), alleles are gene variants (Ch. 4), gametes carry half your alleles (Ch. 5), sex chromosomes add complexity (Ch. 6), epigenetics controls which genes are active (Ch. 7), and imprinting is an epigenetic system that remembers parental origin (Ch. 8). Each layer builds on the last.</p>
+        <p style="margin-bottom:0;">You are not stupid. This material is genuinely difficult and layered. The fact that you recognised what you didn&#8217;t understand and sought to fill the gaps is exactly what good scientists do.</p>
+      </div>
+    </section>
+
+    <nav class="page-nav reveal">
+      <a href="epigenetics.html"><span class="nav-label">&#8592; Previous</span><span class="nav-title">Epigenetics</span></a>
+      <a href="index.html" class="next"><span class="nav-label">Back to Start &#8594;</span><span class="nav-title">Home</span></a>
+    </nav>
+  </div>
+
+  <footer class="site-footer"><p>DNA Decoded &#8212; Chapter 8 of 8</p></footer>
+  <script src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Epigenetics &#8212; DNA Decoded</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .epi-mechanism { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin: 1.2rem 0; }
+    .epi-mechanism h3 { margin-top: 0; }
+    .gene-state { display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap; }
+    .state-card { flex: 1; min-width: 240px; border-radius: 12px; padding: 1.3rem; text-align: center; }
+    .state-on { background: rgba(52,211,153,0.1); border: 2px solid var(--green); }
+    .state-off { background: rgba(244,114,182,0.1); border: 2px solid var(--pink); }
+    .state-card h4 { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin: 0 0 0.5rem; }
+    .state-on h4 { color: var(--green); }
+    .state-off h4 { color: var(--pink); }
+    .state-card p { font-size: 0.88rem; color: var(--text-muted); margin: 0.3rem 0; }
+    .chromatin-viz { display: flex; align-items: center; justify-content: center; gap: 0.2rem; margin: 1rem 0; flex-wrap: wrap; }
+    .nucleosome { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-family: var(--font-mono); font-weight: 700; }
+    .nuc-open { background: rgba(52,211,153,0.2); border: 2px solid var(--green); color: var(--green); }
+    .nuc-closed { background: rgba(244,114,182,0.2); border: 2px solid var(--pink); color: var(--pink); }
+    .dna-thread { width: 20px; height: 2px; background: var(--text-dim); }
+    .dna-thread-long { width: 40px; height: 2px; background: var(--green); }
+    .methyl-viz { display: flex; align-items: center; justify-content: center; gap: 0.15rem; margin: 1rem 0; font-family: var(--font-mono); }
+    .methyl-base { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; }
+    .methyl-tag { font-size: 0.55rem; color: var(--pink); font-weight: 700; background: rgba(244,114,182,0.15); border-radius: 3px; padding: 0 3px; }
+    .methyl-letter { font-size: 0.9rem; font-weight: 600; }
+    .no-tag { visibility: hidden; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"></div>
+  <nav class="site-nav"><div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="helix-icon">&#x1F9EC;</span> DNA Decoded</a>
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="dna-basics.html">DNA</a></li>
+      <li><a href="central-dogma.html">RNA</a></li>
+      <li><a href="alleles-inheritance.html">Alleles</a></li>
+      <li><a href="gametes-meiosis.html">Gametes</a></li>
+      <li><a href="sex-linked.html">Sex-linked</a></li>
+      <li><a href="epigenetics.html">Epigenetics</a></li>
+      <li><a href="imprinting.html">Imprinting</a></li>
+    </ul>
+  </div></nav>
+
+  <div class="page-container">
+    <header class="page-header reveal">
+      <span class="page-number">Chapter 07</span>
+      <h1 class="page-title">Epigenetics</h1>
+      <p class="page-subtitle">Same DNA, different outcome. How cells control which genes are on and off without changing a single letter of the genetic code.</p>
+    </header>
+
+    <section class="reveal">
+      <h2>The Core Puzzle</h2>
+      <p>Every cell in your body contains the <em>exact same DNA</em>. A neuron in your brain and a cell in your liver carry identical genomes. Yet they look completely different, make different proteins, and do completely different jobs. How?</p>
+      <p>The answer: <strong>epigenetics</strong>. "Epi" means "above" or "on top of" in Greek. Epigenetics is the study of heritable changes in gene activity that <em>do not involve changes to the DNA sequence itself</em>. Think of it as a layer of instructions sitting on top of the genetic code, telling cells which genes to read and which to ignore.</p>
+
+      <div class="analogy-box">
+        <p>If your genome is a massive cookbook containing every recipe ever written, epigenetics is the system of bookmarks, sticky notes, and highlighter marks that tell a particular chef (cell type) which recipes to actually cook today. A liver cell has bookmarks on liver-relevant recipes; a neuron has bookmarks on neural recipes. Same book, different bookmarks.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Gene States: On and Off</h2>
+      <p>At any given moment, each gene in a cell is in one of two broad states:</p>
+      <div class="gene-state">
+        <div class="state-card state-on">
+          <h4>&#9989; Gene ON (Expressed)</h4>
+          <p>Chromatin is <strong>open</strong> (euchromatin). RNA polymerase can access the DNA and transcribe it into mRNA. The gene&#8217;s protein product is being made.</p>
+          <p style="margin-top:0.5rem">Loose histones, unmethylated DNA, acetylated histone tails.</p>
+        </div>
+        <div class="state-card state-off">
+          <h4>&#10060; Gene OFF (Silenced)</h4>
+          <p>Chromatin is <strong>closed</strong> (heterochromatin). DNA is tightly wound and inaccessible. RNA polymerase cannot bind. No protein is made.</p>
+          <p style="margin-top:0.5rem">Compact histones, methylated DNA, deacetylated histone tails.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>The Three Main Mechanisms</h2>
+
+      <div class="epi-mechanism">
+        <h3><span class="hl-pink">1. DNA Methylation</span></h3>
+        <p>A methyl group (&#8211;CH&#8323;) is chemically attached to a cytosine base, almost always where a C is followed by a G in the sequence (a "CpG site"). Clusters of CpG sites near gene promoters are called <strong>CpG islands</strong>.</p>
+        <p>When CpG islands are heavily methylated, the gene is typically <strong>silenced</strong>. The methyl groups physically block transcription factors from binding and attract proteins that compact the chromatin further.</p>
+
+        <div class="diagram-container">
+          <p style="font-size:0.8rem; color:var(--text-dim); margin-bottom:0.5rem;">Unmethylated &#8594; gene ON</p>
+          <div class="methyl-viz">
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-c">C</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-g">G</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-a">A</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-t">T</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-c">C</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-g">G</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-c">C</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-g">G</span></div>
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-dim); margin: 1rem 0 0.5rem;">Methylated &#8594; gene OFF</p>
+          <div class="methyl-viz">
+            <div class="methyl-base"><span class="methyl-tag">Me</span><span class="methyl-letter base-c">C</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-g">G</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-a">A</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-t">T</span></div>
+            <div class="methyl-base"><span class="methyl-tag">Me</span><span class="methyl-letter base-c">C</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-g">G</span></div>
+            <div class="methyl-base"><span class="methyl-tag">Me</span><span class="methyl-letter base-c">C</span></div>
+            <div class="methyl-base"><span class="methyl-tag no-tag">Me</span><span class="methyl-letter base-g">G</span></div>
+          </div>
+          <p class="diagram-caption">Methyl groups (Me) attached to cytosines at CpG sites silence the gene.</p>
+        </div>
+
+        <div class="key-term-box">
+          <p><strong>DNA methylation</strong> is maintained during cell division by an enzyme called <strong>DNMT1</strong> (DNA methyltransferase 1). When DNA replicates, the new strand is initially unmethylated. DNMT1 recognises the methylation pattern on the old strand and copies it onto the new one. This is how epigenetic marks are <strong>heritable</strong> through cell division &#8212; and it&#8217;s exactly what that paragraph means by "genomic imprints template their own replication."</p>
+        </div>
+      </div>
+
+      <div class="epi-mechanism">
+        <h3><span class="hl-violet">2. Histone Modification</span></h3>
+        <p>Remember from Chapter 2 that DNA wraps around histone proteins to form nucleosomes. The "tails" of histone proteins stick out and can be chemically modified &#8212; acetyl groups, methyl groups, phosphate groups, and more can be added or removed.</p>
+        <p>These modifications change how tightly the DNA wraps around the histones:</p>
+
+        <div class="diagram-container">
+          <p style="font-size:0.85rem; color: var(--green); margin-bottom:0.5rem;"><strong>Acetylated histones = OPEN chromatin = gene ON</strong></p>
+          <div class="chromatin-viz">
+            <div class="nucleosome nuc-open">Ac</div>
+            <div class="dna-thread-long"></div>
+            <div class="nucleosome nuc-open">Ac</div>
+            <div class="dna-thread-long"></div>
+            <div class="nucleosome nuc-open">Ac</div>
+            <div class="dna-thread-long"></div>
+            <div class="nucleosome nuc-open">Ac</div>
+          </div>
+          <p style="font-size:0.85rem; color: var(--pink); margin: 1.5rem 0 0.5rem;"><strong>Deacetylated histones = CLOSED chromatin = gene OFF</strong></p>
+          <div class="chromatin-viz">
+            <div class="nucleosome nuc-closed"></div>
+            <div class="dna-thread"></div>
+            <div class="nucleosome nuc-closed"></div>
+            <div class="dna-thread"></div>
+            <div class="nucleosome nuc-closed"></div>
+            <div class="dna-thread"></div>
+            <div class="nucleosome nuc-closed"></div>
+          </div>
+          <p class="diagram-caption">Acetylation loosens the grip, opening chromatin. Deacetylation tightens it.</p>
+        </div>
+
+        <p><strong>Histone acetylation</strong> (adding acetyl groups) neutralises the positive charge on histone tails, loosening their grip on negatively charged DNA. The chromatin opens up, and transcription machinery can access the gene. <strong>Histone deacetylation</strong> restores the charge and compacts the chromatin.</p>
+      </div>
+
+      <div class="epi-mechanism">
+        <h3><span class="hl-cyan">3. Non-Coding RNA</span></h3>
+        <p>Some RNA molecules are never translated into protein. Instead, they act as regulators. <strong>MicroRNAs</strong> (miRNAs) bind to mRNA and block its translation or trigger its destruction. <strong>Long non-coding RNAs</strong> (lncRNAs) can recruit chromatin-modifying complexes to specific regions of the genome.</p>
+        <p>X-inactivation (from Chapter 6) is a perfect example: the lncRNA <em>XIST</em> coats one X chromosome and recruits silencing machinery to shut it down. That&#8217;s a non-coding RNA driving a massive epigenetic change.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Key Properties of Epigenetic Marks</h2>
+      <div class="concept-box">
+        <p><strong>Reversible:</strong> Unlike mutations, epigenetic changes can be added or removed. Enzymes add methyl groups (methyltransferases) and others remove them (demethylases). Same for histone modifications. This is why epigenetics is a hot area for drug development &#8212; if a disease involves abnormal gene silencing, you might be able to re-activate the gene.</p>
+      </div>
+      <div class="concept-box" style="margin-top:1rem;">
+        <p><strong>Heritable through cell division:</strong> When a cell divides, its epigenetic marks are largely copied to daughter cells. A liver cell divides to make more liver cells, not neurons, because the epigenetic pattern is maintained. DNMT1 copies methylation patterns; histone-modifying complexes are recruited back after replication.</p>
+      </div>
+      <div class="concept-box" style="margin-top:1rem;">
+        <p><strong>Responsive to environment:</strong> Diet, stress, toxins, and even social experience can alter epigenetic marks. This is how "nature" and "nurture" interact at the molecular level. Identical twins start with the same epigenome but diverge over their lifetimes as different experiences modify their epigenetic landscapes.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Epigenetic Reprogramming</h2>
+      <p>Here is a crucial detail for understanding imprinting: during the formation of gametes and in early embryonic development, most epigenetic marks are <strong>erased and reset</strong>. This process is called <strong>epigenetic reprogramming</strong>.</p>
+      <p>Why? Because the embryo needs a clean slate &#8212; it needs to be able to become any cell type. If it inherited all the epigenetic marks of its parents&#8217; specific cell types, it couldn&#8217;t develop properly.</p>
+
+      <div class="warning-box">
+        <p><strong>But not all marks are erased!</strong> Some epigenetic marks survive reprogramming. The most important examples are <strong>imprinted genes</strong> &#8212; genes whose epigenetic marks are specifically preserved through reprogramming because they carry information about <em>which parent</em> the allele came from. This is what makes imprinting special, and it&#8217;s the topic of our final chapter.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="evidence-box">
+        <p>One of the most dramatic demonstrations of epigenetics came from the <strong>Agouti mouse</strong> experiments. Genetically identical mice were fed different diets during pregnancy. Mothers fed a diet rich in methyl donors (folic acid, B12) produced pups with heavily methylated Agouti genes &#8212; these mice were brown and lean. Mothers on a normal diet produced pups with unmethylated Agouti genes &#8212; these were yellow and obese. Same DNA. Different methylation. Completely different phenotype. The diet literally changed which genes were switched on.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="summary-box">
+        <h3>Chapter 7 Summary</h3>
+        <ul>
+          <li>Epigenetics: heritable changes in gene activity without changing DNA sequence</li>
+          <li>Three main mechanisms: DNA methylation, histone modification, non-coding RNA</li>
+          <li>DNA methylation at CpG sites typically silences genes</li>
+          <li>Histone acetylation opens chromatin (gene ON); deacetylation closes it (gene OFF)</li>
+          <li>Epigenetic marks are reversible, heritable through cell division, and responsive to environment</li>
+          <li>Most marks are erased during reprogramming in gametes and early embryos</li>
+          <li>But imprinted gene marks survive reprogramming &#8212; and that&#8217;s Chapter 8</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="page-nav reveal">
+      <a href="sex-linked.html"><span class="nav-label">&#8592; Previous</span><span class="nav-title">Sex-Linked Traits</span></a>
+      <a href="imprinting.html" class="next"><span class="nav-label">Next &#8594;</span><span class="nav-title">Genomic Imprinting</span></a>
+    </nav>
+  </div>
+
+  <footer class="site-footer"><p>DNA Decoded &#8212; Chapter 7 of 8</p></footer>
+  <script src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Brief History of Genetics &#8212; DNA Decoded</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .timeline { position: relative; margin: 2rem 0; padding-left: 2.5rem; }
+    .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--cyan), var(--pink), var(--violet), var(--green)); }
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-item::before { content: ''; position: absolute; left: -2.5rem; top: 0.5rem; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); border: 2px solid var(--bg-deep); z-index: 1; }
+    .timeline-item:nth-child(2)::before { background: var(--pink); }
+    .timeline-item:nth-child(3)::before { background: var(--violet); }
+    .timeline-item:nth-child(4)::before { background: var(--green); }
+    .timeline-item:nth-child(5)::before { background: var(--amber); }
+    .timeline-item:nth-child(6)::before { background: var(--cyan); }
+    .timeline-item:nth-child(7)::before { background: var(--pink); }
+    .timeline-item:nth-child(8)::before { background: var(--violet); }
+    .timeline-year { font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan); font-weight: 600; }
+    .timeline-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin: 0.2rem 0 0.3rem; }
+    .timeline-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"></div>
+  <nav class="site-nav"><div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="helix-icon">&#x1F9EC;</span> DNA Decoded</a>
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="dna-basics.html">DNA</a></li>
+      <li><a href="central-dogma.html">RNA</a></li>
+      <li><a href="alleles-inheritance.html">Alleles</a></li>
+      <li><a href="gametes-meiosis.html">Gametes</a></li>
+      <li><a href="sex-linked.html">Sex-linked</a></li>
+      <li><a href="epigenetics.html">Epigenetics</a></li>
+      <li><a href="imprinting.html">Imprinting</a></li>
+    </ul>
+  </div></nav>
+
+  <div class="page-container">
+    <header class="page-header reveal">
+      <span class="page-number">Chapter 01</span>
+      <h1 class="page-title">A Brief History of Genetics</h1>
+      <p class="page-subtitle">How humanity went from "children look like their parents, weird" to reading and editing the code of life itself.</p>
+    </header>
+
+    <section class="reveal">
+      <h2>Why History Matters</h2>
+      <p>Before we dive into molecules, it helps to know <em>how</em> scientists worked this out. Genetics wasn't discovered all at once &#8212; it was a relay race across centuries, with each generation building on incomplete, sometimes wrong, ideas. Understanding the journey helps you see why the concepts are structured the way they are.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>The Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1866</div>
+          <div class="timeline-title">Mendel's Pea Experiments</div>
+          <div class="timeline-desc">Gregor Mendel, an Augustinian friar, crossed thousands of pea plants and noticed that traits like flower colour and seed shape followed predictable ratios (3:1 in the second generation). He proposed invisible "factors" (what we now call <strong>genes</strong>) that come in pairs and separate during reproduction. His work was ignored for 35 years.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1902&#8211;1903</div>
+          <div class="timeline-title">Chromosomes Carry Genes</div>
+          <div class="timeline-desc">Walter Sutton and Theodor Boveri independently noticed that chromosomes &#8212; visible structures in dividing cells &#8212; behaved exactly like Mendel's "factors": they come in pairs and separate during the formation of sex cells. This <strong>chromosome theory of inheritance</strong> linked abstract genetics to physical structures you could actually see under a microscope.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1944</div>
+          <div class="timeline-title">DNA Is the Genetic Material</div>
+          <div class="timeline-desc">Oswald Avery and colleagues showed that DNA (not protein, as most scientists assumed) was the molecule that carried genetic information. They took DNA from a virulent strain of bacteria, mixed it with a harmless strain, and the harmless bacteria became deadly &#8212; they had absorbed the DNA and gained new traits. This was the first direct evidence that DNA is the instruction manual.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1953</div>
+          <div class="timeline-title">The Double Helix</div>
+          <div class="timeline-desc">James Watson and Francis Crick, building on X-ray crystallography data from Rosalind Franklin and Maurice Wilkins, proposed the famous double-helix structure of DNA. The shape immediately suggested how DNA copies itself: the two strands unzip and each serves as a template. This was the "aha" moment that launched modern molecular biology.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1958</div>
+          <div class="timeline-title">The Central Dogma</div>
+          <div class="timeline-desc">Crick articulated the central dogma: information flows from <span class="hl-cyan">DNA</span> &#8594; <span class="hl-violet">RNA</span> &#8594; <span class="hl-green">Protein</span>. DNA is the master copy; RNA is the working messenger; proteins do the actual work in cells. We'll unpack this in Chapter 3.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1975&#8211;1990s</div>
+          <div class="timeline-title">Epigenetics Emerges</div>
+          <div class="timeline-desc">Scientists discovered that genes could be switched on or off <em>without changing the DNA sequence</em> &#8212; through chemical modifications like methyl groups stuck onto DNA. This meant two cells with identical DNA could behave completely differently. The field of <strong>epigenetics</strong> was born.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1991</div>
+          <div class="timeline-title">Genomic Imprinting Confirmed</div>
+          <div class="timeline-desc">Researchers showed that certain genes are only active when inherited from one specific parent. A gene from your father might be switched on while the identical gene from your mother is silenced (or vice versa). This <strong>genomic imprinting</strong> is the concept from the paragraph you're trying to decode &#8212; and we'll get there.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2003 &#8594; Now</div>
+          <div class="timeline-title">Human Genome &amp; Beyond</div>
+          <div class="timeline-desc">The Human Genome Project mapped all ~3 billion base pairs of human DNA. Since then, CRISPR gene editing (2012) has let scientists cut and paste DNA with surgical precision. We're now in an era where we can not only read the genetic code but rewrite it.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="analogy-box">
+        <p>Genetics unfolded like a detective story. First we noticed inheritance patterns (Mendel). Then we found the filing cabinet (chromosomes). Then we identified the documents inside (DNA). Then we learned how to read them (the genetic code). Then we discovered that someone had been putting sticky notes on certain pages, controlling which documents get read (epigenetics). And most recently, we found that some of those sticky notes have the handwriting of specifically your mum or dad on them (imprinting).</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="summary-box">
+        <h3>Chapter 1 Summary</h3>
+        <ul>
+          <li>Mendel discovered inheritance follows mathematical patterns via "factors" (genes)</li>
+          <li>Chromosomes were identified as the physical carriers of genes</li>
+          <li>DNA, not protein, turned out to be the genetic material</li>
+          <li>Watson, Crick, and Franklin revealed DNA's double-helix structure</li>
+          <li>The central dogma: DNA &#8594; RNA &#8594; Protein</li>
+          <li>Epigenetics: genes can be silenced or activated without changing DNA</li>
+          <li>Imprinting: some genes care which parent they came from</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="page-nav reveal">
+      <a href="index.html"><span class="nav-label">&#8592; Previous</span><span class="nav-title">Home</span></a>
+      <a href="dna-basics.html" class="next"><span class="nav-label">Next &#8594;</span><span class="nav-title">DNA Structure</span></a>
+    </nav>
+  </div>
+
+  <footer class="site-footer"><p>DNA Decoded &#8212; Chapter 1 of 8</p></footer>
+  <script src="shared.js"></script>
+</body>
+</html>

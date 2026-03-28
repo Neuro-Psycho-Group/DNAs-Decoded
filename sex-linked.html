@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sex-Linked Traits &#8212; DNA Decoded</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .chromo-pair { display: flex; align-items: flex-end; justify-content: center; gap: 0.8rem; margin: 1.5rem 0; }
+    .chromo { border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 900; font-size: 2.5rem; padding: 0.5rem; }
+    .chromo-x { width: 70px; height: 100px; background: rgba(244,114,182,0.12); border: 2px solid var(--pink); color: var(--pink); }
+    .chromo-y { width: 50px; height: 70px; background: rgba(34,211,238,0.12); border: 2px solid var(--cyan); color: var(--cyan); }
+    .chromo-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); text-align: center; margin-top: 0.3rem; }
+    .inheritance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+    .inheritance-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+    .inheritance-card h4 { font-family: var(--font-display); font-weight: 700; margin: 0 0 0.5rem; font-size: 1rem; }
+    .inheritance-card p { font-size: 0.88rem; color: var(--text-muted); margin: 0.3rem 0; }
+    .punnett { border-collapse: collapse; margin: 1.5rem auto; text-align: center; }
+    .punnett th, .punnett td { width: 90px; height: 55px; border: 1px solid var(--border-light); font-family: var(--font-mono); font-size: 0.95rem; }
+    .punnett th { background: var(--bg-card); color: var(--cyan); font-weight: 700; }
+    .punnett .carrier { background: rgba(167,139,250,0.12); color: var(--violet); }
+    .punnett .affected { background: rgba(244,114,182,0.12); color: var(--pink); }
+    .punnett .normal { background: rgba(52,211,153,0.08); color: var(--green); }
+    @media (max-width: 600px) { .inheritance-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"></div>
+  <nav class="site-nav"><div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="helix-icon">&#x1F9EC;</span> DNA Decoded</a>
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="dna-basics.html">DNA</a></li>
+      <li><a href="central-dogma.html">RNA</a></li>
+      <li><a href="alleles-inheritance.html">Alleles</a></li>
+      <li><a href="gametes-meiosis.html">Gametes</a></li>
+      <li><a href="sex-linked.html">Sex-linked</a></li>
+      <li><a href="epigenetics.html">Epigenetics</a></li>
+      <li><a href="imprinting.html">Imprinting</a></li>
+    </ul>
+  </div></nav>
+
+  <div class="page-container">
+    <header class="page-header reveal">
+      <span class="page-number">Chapter 06</span>
+      <h1 class="page-title">Sex-Linked Traits</h1>
+      <p class="page-subtitle">Genes on the sex chromosomes follow different inheritance rules &#8212; and this has real medical consequences.</p>
+    </header>
+
+    <section class="reveal">
+      <h2>The Sex Chromosomes</h2>
+      <p>Of your 23 chromosome pairs, 22 are <strong>autosomes</strong> (numbered 1&#8211;22). The 23rd pair determines biological sex: <strong>XX</strong> is typically female, <strong>XY</strong> is typically male.</p>
+      <div class="diagram-container">
+        <div style="display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;">
+          <div>
+            <div class="chromo-pair"><div class="chromo chromo-x">X</div><div class="chromo chromo-x">X</div></div>
+            <div class="chromo-label">XX &#8212; typically female</div>
+          </div>
+          <div>
+            <div class="chromo-pair"><div class="chromo chromo-x">X</div><div class="chromo chromo-y">Y</div></div>
+            <div class="chromo-label">XY &#8212; typically male</div>
+          </div>
+        </div>
+        <p class="diagram-caption">The Y chromosome is much smaller than X and carries far fewer genes (~60 vs ~800).</p>
+      </div>
+      <p>The X chromosome carries roughly <strong>800 protein-coding genes</strong> involved in everything from blood clotting to colour vision. The Y is much smaller, carrying ~60 genes. Its most critical gene is <em>SRY</em>, which triggers male development during embryogenesis.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>X-Linked Inheritance</h2>
+      <p>Because XY individuals carry only <em>one</em> X chromosome, they only have <em>one copy</em> of every X-linked gene. If that single copy carries a recessive disease allele, there is no second copy to compensate. This is why <strong>X-linked recessive conditions overwhelmingly affect males</strong>.</p>
+
+      <div class="analogy-box">
+        <p>Your X chromosome genes are like files on a USB drive. XX individuals carry a backup drive &#8212; if one file is corrupted, the backup works fine. XY individuals have no backup for their X. Whatever is on that single drive is all they have.</p>
+      </div>
+
+      <h3>Carrier Mother &#215; Unaffected Father</h3>
+      <p>Let&#8217;s use X<sup>H</sup> for the normal allele and X<sup>h</sup> for the haemophilia allele:</p>
+      <div class="diagram-container">
+        <table class="punnett">
+          <tr><th></th><th>X<sup>H</sup> (dad)</th><th>Y (dad)</th></tr>
+          <tr><th>X<sup>H</sup> (mum)</th><td class="normal">X<sup>H</sup>X<sup>H</sup><br><small>normal girl</small></td><td class="normal">X<sup>H</sup>Y<br><small>normal boy</small></td></tr>
+          <tr><th>X<sup>h</sup> (mum)</th><td class="carrier">X<sup>H</sup>X<sup>h</sup><br><small>carrier girl</small></td><td class="affected">X<sup>h</sup>Y<br><small>affected boy</small></td></tr>
+        </table>
+        <p class="diagram-caption">Each son has a 50% chance of being affected. Each daughter has a 50% chance of being a carrier.</p>
+      </div>
+
+      <p>Key pattern: affected males inherit the allele from their <em>mother</em> (who is usually an unaffected carrier). Fathers pass their X to daughters and their Y to sons &#8212; so a father <em>cannot</em> pass an X-linked trait to his sons.</p>
+
+      <p>Examples of X-linked recessive conditions: <span class="hl-pink">red-green colour blindness</span> (~8% of males, ~0.5% of females), <span class="hl-pink">haemophilia A and B</span>, and <span class="hl-pink">Duchenne muscular dystrophy</span>.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>X-Inactivation: Dosage Compensation</h2>
+      <p>XX individuals have twice as many X-linked genes as XY individuals. To equalise the "dosage" of X-linked gene products, one X chromosome in every XX cell is randomly inactivated early in embryonic development. The inactivated X condenses into a dense structure called a <strong>Barr body</strong>.</p>
+
+      <div class="key-term-box">
+        <p><strong>X-inactivation</strong> is an epigenetic process &#8212; the DNA sequence isn&#8217;t changed, but one entire chromosome is silenced through chemical modifications (specifically, a long non-coding RNA called <em>XIST</em> coats the X and recruits silencing machinery). This is a direct bridge to our epigenetics chapter.</p>
+      </div>
+
+      <p>Because the choice of which X to inactivate is <em>random</em> in each cell, XX individuals are actually <strong>mosaics</strong>: some cells express the maternal X, others the paternal X. The most vivid example: calico cats. The gene for orange/black coat colour is X-linked. Female cats heterozygous for this gene have patches of orange and black fur, corresponding to which X was inactivated in each skin cell lineage.</p>
+
+      <div class="evidence-box">
+        <p>X-inactivation was proposed by Mary Lyon in 1961 (the "Lyon hypothesis"). She observed that female mice heterozygous for coat colour genes had mottled fur &#8212; patches expressing one allele and patches expressing the other. She correctly deduced that one X was being silenced at random in each cell early in development, and all daughter cells inherited the same inactivation choice.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Sex-Limited vs Sex-Influenced vs Sex-Linked</h2>
+      <p>These terms are often confused. Let&#8217;s be precise:</p>
+      <div class="inheritance-grid">
+        <div class="inheritance-card">
+          <h4 style="color: var(--cyan);">Sex-Linked</h4>
+          <p>Gene is physically located on a sex chromosome (X or Y). Inheritance pattern differs between sexes because of chromosome complement.</p>
+          <p><em>Example: haemophilia (X-linked)</em></p>
+        </div>
+        <div class="inheritance-card">
+          <h4 style="color: var(--pink);">Sex-Limited</h4>
+          <p>Gene is on an autosome but is only expressed in one sex, usually because its product requires sex-specific hormones or anatomy to have effect.</p>
+          <p><em>Example: milk production genes (present in males too, but only expressed in females)</em></p>
+        </div>
+        <div class="inheritance-card">
+          <h4 style="color: var(--violet);">Sex-Influenced</h4>
+          <p>Gene is on an autosome but its dominance relationship changes depending on sex hormones. May act dominant in one sex and recessive in the other.</p>
+          <p><em>Example: pattern baldness (dominant in males, recessive in females)</em></p>
+        </div>
+        <div class="inheritance-card">
+          <h4 style="color: var(--green);">Sex-Specific Effects</h4>
+          <p>Broader category: any genetic effect that differs between sexes, including all the above plus epigenetic phenomena like imprinting.</p>
+          <p><em>This is the term used in the paragraph you&#8217;re decoding</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="concept-box">
+        <strong>Building towards imprinting:</strong> The paragraph you read said "sex-specific effects can be due to parental imprinting." Now you understand the landscape: some sex-specific effects are due to genes being on the X or Y chromosome (sex-linked), some are due to hormonal context (sex-limited/influenced), and some &#8212; crucially &#8212; are due to <em>epigenetic marks placed during gametogenesis</em> that differ depending on whether a gene passed through spermatogenesis or oogenesis. That last category is imprinting, and it requires understanding epigenetics first.
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="summary-box">
+        <h3>Chapter 6 Summary</h3>
+        <ul>
+          <li>Sex chromosomes: XX (typically female), XY (typically male)</li>
+          <li>X-linked recessive conditions disproportionately affect males (no backup X)</li>
+          <li>X-inactivation silences one X in every XX cell &#8212; an epigenetic process</li>
+          <li>XX individuals are genetic mosaics (calico cats!)</li>
+          <li>Sex-linked &#8800; sex-limited &#8800; sex-influenced &#8212; different mechanisms</li>
+          <li>"Sex-specific effects" is the umbrella term; imprinting is one mechanism</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="page-nav reveal">
+      <a href="gametes-meiosis.html"><span class="nav-label">&#8592; Previous</span><span class="nav-title">Gametes &amp; Meiosis</span></a>
+      <a href="epigenetics.html" class="next"><span class="nav-label">Next &#8594;</span><span class="nav-title">Epigenetics</span></a>
+    </nav>
+  </div>
+
+  <footer class="site-footer"><p>DNA Decoded &#8212; Chapter 6 of 8</p></footer>
+  <script src="shared.js"></script>
+</body>
+</html>

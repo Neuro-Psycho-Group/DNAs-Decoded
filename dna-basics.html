@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNA Structure &#8212; DNA Decoded</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .helix-diagram { display: flex; justify-content: center; margin: 1rem 0; }
+    .base-pair-row { display: flex; align-items: center; justify-content: center; gap: 0.3rem; margin: 0.3rem 0; font-family: var(--font-mono); font-size: 0.95rem; }
+    .bp-left { width: 80px; text-align: right; padding: 0.3rem 0.5rem; border-radius: 6px 0 0 6px; }
+    .bp-bond { width: 40px; text-align: center; color: var(--text-dim); letter-spacing: 2px; }
+    .bp-right { width: 80px; text-align: left; padding: 0.3rem 0.5rem; border-radius: 0 6px 6px 0; }
+    .bp-at .bp-left { background: rgba(239,68,68,0.15); color: #ef4444; }
+    .bp-at .bp-right { background: rgba(34,211,238,0.15); color: #22d3ee; }
+    .bp-gc .bp-left { background: rgba(52,211,153,0.15); color: #34d399; }
+    .bp-gc .bp-right { background: rgba(251,191,36,0.15); color: #fbbf24; }
+    .packaging-level { display: flex; align-items: center; gap: 1.2rem; padding: 1rem; margin: 0.5rem 0; background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border); }
+    .packaging-level .level-icon { font-size: 2rem; min-width: 50px; text-align: center; }
+    .packaging-level .level-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: 0.2rem; }
+    .packaging-level .level-desc { font-size: 0.88rem; color: var(--text-muted); }
+    .strand-labels { display: flex; justify-content: space-between; max-width: 280px; margin: 0 auto; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"></div>
+  <nav class="site-nav"><div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="helix-icon">&#x1F9EC;</span> DNA Decoded</a>
+    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="dna-basics.html">DNA</a></li>
+      <li><a href="central-dogma.html">RNA</a></li>
+      <li><a href="alleles-inheritance.html">Alleles</a></li>
+      <li><a href="gametes-meiosis.html">Gametes</a></li>
+      <li><a href="sex-linked.html">Sex-linked</a></li>
+      <li><a href="epigenetics.html">Epigenetics</a></li>
+      <li><a href="imprinting.html">Imprinting</a></li>
+    </ul>
+  </div></nav>
+
+  <div class="page-container">
+    <header class="page-header reveal">
+      <span class="page-number">Chapter 02</span>
+      <h1 class="page-title">DNA Structure</h1>
+      <p class="page-subtitle">The molecule that stores every instruction your body will ever need &#8212; and it fits inside a space too small to see.</p>
+    </header>
+
+    <section class="reveal">
+      <h2>What Is DNA, Actually?</h2>
+      <p><strong>DNA</strong> stands for <strong>deoxyribonucleic acid</strong>. It's a very long molecule &#8212; a polymer &#8212; made of repeating units called <strong>nucleotides</strong>. If you stretched out all the DNA in a single human cell, it would be about 2 metres long. You have roughly 37 trillion cells. That's a lot of DNA.</p>
+      <p>Each nucleotide has three parts: a <strong>sugar</strong> (deoxyribose), a <strong>phosphate group</strong>, and a <strong>nitrogenous base</strong>. The sugars and phosphates link together to form the long "backbone" of each strand, like the rails of a ladder. The bases stick out sideways and form the rungs.</p>
+    </section>
+
+    <section class="reveal">
+      <h2>The Four Bases</h2>
+      <p>There are only four bases in DNA, and the entire complexity of life comes from their sequence:</p>
+      <table class="info-table">
+        <tr><th>Base</th><th>Abbreviation</th><th>Type</th><th>Pairs With</th></tr>
+        <tr><td><span class="base-a">Adenine</span></td><td>A</td><td>Purine (double-ring)</td><td><span class="base-t">Thymine</span></td></tr>
+        <tr><td><span class="base-t">Thymine</span></td><td>T</td><td>Pyrimidine (single-ring)</td><td><span class="base-a">Adenine</span></td></tr>
+        <tr><td><span class="base-g">Guanine</span></td><td>G</td><td>Purine (double-ring)</td><td><span class="base-c">Cytosine</span></td></tr>
+        <tr><td><span class="base-c">Cytosine</span></td><td>C</td><td>Pyrimidine (single-ring)</td><td><span class="base-g">Guanine</span></td></tr>
+      </table>
+
+      <div class="key-term-box">
+        <p><strong>Complementary base pairing:</strong> A always pairs with T (via 2 hydrogen bonds), and G always pairs with C (via 3 hydrogen bonds). This is why G-C pairs are slightly stronger. This rule is absolutely fundamental &#8212; it's how DNA copies itself, how RNA is made from DNA, and how genetic information is transmitted.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>The Double Helix</h2>
+      <p>DNA is <strong>double-stranded</strong>: two long chains of nucleotides wind around each other in a right-handed spiral called a <strong>double helix</strong>. The two strands run in opposite directions (<em>antiparallel</em>) &#8212; one runs 5' to 3', the other 3' to 5'. These numbers refer to carbon atoms on the sugar molecule and determine the direction in which the strand can be read and extended.</p>
+
+      <div class="diagram-container">
+        <div class="strand-labels"><span>5' &#8594; 3' strand</span><span>3' &#8592; 5' strand</span></div>
+        <div class="base-pair-row bp-at"><span class="bp-left">A</span><span class="bp-bond">&#8231;&#8231;</span><span class="bp-right">T</span></div>
+        <div class="base-pair-row bp-gc"><span class="bp-left">G</span><span class="bp-bond">&#8231;&#8231;&#8231;</span><span class="bp-right">C</span></div>
+        <div class="base-pair-row bp-at"><span class="bp-left">T</span><span class="bp-bond">&#8231;&#8231;</span><span class="bp-right">A</span></div>
+        <div class="base-pair-row bp-gc"><span class="bp-left">C</span><span class="bp-bond">&#8231;&#8231;&#8231;</span><span class="bp-right">G</span></div>
+        <div class="base-pair-row bp-at"><span class="bp-left">A</span><span class="bp-bond">&#8231;&#8231;</span><span class="bp-right">T</span></div>
+        <div class="base-pair-row bp-gc"><span class="bp-left">G</span><span class="bp-bond">&#8231;&#8231;&#8231;</span><span class="bp-right">C</span></div>
+        <div class="base-pair-row bp-at"><span class="bp-left">T</span><span class="bp-bond">&#8231;&#8231;</span><span class="bp-right">A</span></div>
+        <div class="base-pair-row bp-gc"><span class="bp-left">C</span><span class="bp-bond">&#8231;&#8231;&#8231;</span><span class="bp-right">G</span></div>
+        <p class="diagram-caption">Base pairs in a DNA double strand. Dots represent hydrogen bonds. A&#8211;T has 2, G&#8211;C has 3.</p>
+      </div>
+
+      <div class="analogy-box">
+        <p>Think of DNA like a twisted rope ladder. The ropes on the sides are the sugar-phosphate backbones. The rungs are the base pairs. Now twist it into a spiral &#8212; that's your double helix. The key insight is that if you know the sequence on one side, you automatically know the other side, because A always faces T and G always faces C.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Packaging: From DNA to Chromosomes</h2>
+      <p>2 metres of DNA has to fit inside a cell nucleus that's about 6 micrometres across. That's like fitting 40 kilometres of very thin thread into a tennis ball. Cells achieve this through an extraordinary packaging system:</p>
+
+      <div class="packaging-level"><div class="level-icon">&#127911;</div><div><div class="level-name">1. DNA double helix</div><div class="level-desc">The raw molecule, 2 nm wide. This is the "thread."</div></div></div>
+      <div class="packaging-level"><div class="level-icon">&#x1F9F6;</div><div><div class="level-name">2. Nucleosome</div><div class="level-desc">DNA wraps ~1.7 times around a cluster of 8 histone proteins, like thread around a spool. This creates a "beads on a string" structure and is the first level of compaction.</div></div></div>
+      <div class="packaging-level"><div class="level-icon">&#x1F4D2;</div><div><div class="level-name">3. Chromatin fibre (30 nm)</div><div class="level-desc">The nucleosomes coil up on themselves into a thicker fibre. How tightly packed this fibre is determines whether genes can be accessed or not &#8212; this is crucial for epigenetics (Chapter 7).</div></div></div>
+      <div class="packaging-level"><div class="level-icon">&#x1F4DA;</div><div><div class="level-name">4. Chromosome</div><div class="level-desc">At maximum compaction (during cell division), chromatin condenses into the fat X-shaped structures you see in textbook diagrams. Humans have 46 chromosomes (23 pairs).</div></div></div>
+
+      <div class="warning-box">
+        <p>Chromosomes don't always look like X shapes. That iconic image is only visible during cell division when DNA is maximally condensed. Most of the time, chromosomes exist as loose, tangled chromatin &#8212; you can't see individual chromosomes in a resting cell.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Genes, Genomes, and Chromosomes</h2>
+      <p>A <strong>gene</strong> is a specific stretch of DNA that contains instructions for making a particular protein (or functional RNA). Humans have roughly 20,000&#8211;25,000 genes, but these only make up about 1&#8211;2% of total DNA. The rest used to be called "junk DNA" but we now know much of it has regulatory functions &#8212; it helps control when, where, and how much of each gene is used.</p>
+      <p>Your entire DNA sequence &#8212; all 3.2 billion base pairs across all 46 chromosomes &#8212; is your <strong>genome</strong>. Every cell in your body (with a few exceptions) contains a complete copy of your genome.</p>
+
+      <div class="evidence-box">
+        <p>How did scientists figure out that so little of our DNA codes for proteins? By comparing human DNA with other species. The protein-coding regions are highly conserved (similar across species), while the non-coding regions are more variable. The Human Genome Project (completed 2003) mapped all of this, and the ENCODE project (2012) showed that up to 80% of the genome has some biochemical function, even if it doesn't code for protein.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="summary-box">
+        <h3>Chapter 2 Summary</h3>
+        <ul>
+          <li>DNA is a double-stranded helix made of nucleotides (sugar + phosphate + base)</li>
+          <li>Four bases: A pairs with T, G pairs with C &#8212; always</li>
+          <li>The two strands are antiparallel (run in opposite directions)</li>
+          <li>DNA wraps around histones &#8594; nucleosomes &#8594; chromatin &#8594; chromosomes</li>
+          <li>Humans: 46 chromosomes, ~20,000 genes, 3.2 billion base pairs</li>
+          <li>Only 1&#8211;2% of DNA codes for proteins; the rest has regulatory roles</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="page-nav reveal">
+      <a href="history.html"><span class="nav-label">&#8592; Previous</span><span class="nav-title">A Brief History</span></a>
+      <a href="central-dogma.html" class="next"><span class="nav-label">Next &#8594;</span><span class="nav-title">DNA &#8594; RNA &#8594; Protein</span></a>
+    </nav>
+  </div>
+
+  <footer class="site-footer"><p>DNA Decoded &#8212; Chapter 2 of 8</p></footer>
+  <script src="shared.js"></script>
+</body>
+</html>
